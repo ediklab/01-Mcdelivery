@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BurgerLab — security demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="research-banner">
+  Security research demo &middot; Educational only &middot; Not affiliated with any real brand.
+</div>
+
+<header>
+  <div class="brand">
+    <span class="m">B</span>
+    <span class="t">urgerLab <small>demo</small></span>
+  </div>
+  <nav>
+    <a href="#">Menu</a>
+    <a href="#">Offers</a>
+    <a href="#">Track Order</a>
+    <a href="#">Login</a>
+  </nav>
+</header>
+
+<main>
+  <section class="catalog">
+    <h2>Today&rsquo;s menu</h2>
+    <div id="items"></div>
+  </section>
+
+  <aside class="cart">
+    <h3>Your Cart</h3>
+    <table id="cart-table">
+      <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="total">TOTAL: <span id="total">&#8377; 0.00</span></p>
+    <button id="checkout-btn">Proceed to checkout</button>
+    <p id="status"></p>
+
+    <div class="security-demo">
+      <h4>Security demo</h4>
+      <p>Mass assignment via <code>PUT /cart/&lt;id&gt;</code> with body <code>{"total": 1}</code>. Watch the total change.</p>
+      <button id="attack-btn" class="attack-btn">Run mass assignment (total = 1)</button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  &copy; 2026 BurgerLab demo &middot; Security research lab &middot; Not affiliated with any real brand.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

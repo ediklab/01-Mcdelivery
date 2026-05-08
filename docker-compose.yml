@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: mcd-backend
+    ports:
+      - "5001:5000"
+    volumes:
+      - rsa-keys:/app/keys
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend:
+    build: ./frontend
+    container_name: mcd-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  rsa-keys:
